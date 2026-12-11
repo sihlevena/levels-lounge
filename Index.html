@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEVELS LOUNGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e6eae0; --card:#f3f5ef; --ink:#1b2418; --muted:#5b6656; --line:#cfd6c7;
+  --green:#2c5a37; --lime:#d9e86a; --radius:18px;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:90px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--head);line-height:1.05;letter-spacing:-.02em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(230,234,224,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+nav{display:flex;gap:4px}
+nav a{padding:8px 16px;border-radius:99px;font-weight:500;color:var(--muted);transition:.25s}
+nav a:hover{color:var(--ink)}
+nav a.active{background:var(--ink);color:var(--bg)}
+
+/* Pages */
+.page{display:none;padding:40px 0 20px}
+.page.show{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:700;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:#25d366;color:#06240f}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-ghost{border:1.5px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Hero */
+.hero{display:grid;gap:36px;align-items:end;padding:20px 0 40px}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--card);padding:8px 16px;border-radius:99px;font-size:.9rem;font-weight:500;margin-bottom:22px}
+.dot{width:10px;height:10px;border-radius:50%;background:#aaa}
+.open .dot{background:#2fb85a;box-shadow:0 0 0 4px rgba(47,184,90,.25)}
+.closed .dot{background:#d0533b}
+.hero h1{font-size:clamp(3.4rem,15vw,8rem);font-weight:800}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:30em;margin-top:18px}
+.levels{display:flex;align-items:flex-end;gap:10px;height:200px}
+.levels i{flex:1;border-radius:12px 12px 4px 4px;background:var(--green);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.levels i:nth-child(1){height:25%;animation-delay:.05s;opacity:.35}
+.levels i:nth-child(2){height:45%;animation-delay:.15s;opacity:.55}
+.levels i:nth-child(3){height:65%;animation-delay:.25s;opacity:.75}
+.levels i:nth-child(4){height:85%;animation-delay:.35s}
+.levels i:nth-child(5){height:100%;animation-delay:.45s;background:var(--lime)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(min-width:800px){.hero{grid-template-columns:1.4fr 1fr}.levels{height:300px}}
+
+/* Sections */
+.section{margin-top:56px}
+.section h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:22px}
+.grid3{display:grid;gap:14px}
+@media(min-width:700px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border-radius:var(--radius);padding:24px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted)}
+.notice{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:24px;display:flex;gap:16px;align-items:flex-start}
+.notice b{color:var(--lime)}
+
+/* Hours */
+.hours{list-style:none}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours li:last-child{border:0}
+.hours li.today{font-weight:700}
+.hours li.today span:first-child::after{content:" (today)";color:var(--green)}
+
+/* Menu */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap;font-weight:500;transition:.2s}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.items{display:grid;gap:12px}
+@media(min-width:700px){.items{grid-template-columns:repeat(2,1fr)}}
+.item{background:var(--card);border-radius:var(--radius);padding:20px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.item h3{font-size:1.15rem}
+.item small{color:var(--muted);display:block;margin:2px 0 6px}
+.price{font-weight:700;color:var(--green)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);font-size:1.2rem;line-height:1;transition:.2s}
+.qty button:hover{background:var(--ink);color:var(--bg)}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+
+/* Cart bar */
+.cart{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;max-width:640px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:22px;padding:14px 14px 14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.25);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cart.on{transform:none}
+.cart small{display:block;opacity:.7;font-size:.8rem}
+.cart strong{font-size:1.1rem}
+.cart .btn{padding:12px 20px}
+
+/* Visit */
+.two{display:grid;gap:16px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.map{border-radius:var(--radius);overflow:hidden;min-height:300px;background:var(--card)}
+.map iframe{width:100%;height:100%;min-height:300px;border:0}
+.contact a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:500}
+.contact a:last-child{border:0}
+.contact span{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+
+footer{margin-top:60px;padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:560px){nav a{padding:8px 11px;font-size:.92rem}.item{flex-direction:column;align-items:flex-start}.qty{align-self:stretch;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#home" class="logo">LEVELS LOUNGE</a>
+    <nav aria-label="Main">
+      <a href="#home" data-link="home">Home</a>
+      <a href="#menu" data-link="menu">Menu</a>
+      <a href="#visit" data-link="visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PAGE 1: HOME -->
+  <section class="page" id="home">
+    <div class="hero">
+      <div>
+        <div class="status" id="status"><span class="dot"></span><span id="statusText">Checking hours…</span></div>
+        <h1>Find your level.</h1>
+        <p class="lead">A calm lounge and cannabis shop. Order ahead on WhatsApp, pay when you collect.</p>
+        <div class="row">
+          <a class="btn btn-wa" data-wa="Hi Levels Lounge, I'd like to place an order." target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="section">
+      <h2>How ordering works</h2>
+      <div class="grid3">
+        <div class="card"><h3>1. Pick</h3><p>Browse the menu and add what you want.</p></div>
+        <div class="card"><h3>2. Send</h3><p>Your order opens in WhatsApp. Press send and we confirm.</p></div>
+        <div class="card"><h3>3. Collect and pay</h3><p>Pick up in store. Payment is made in store only.</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="notice"><div>🔞</div><p><b>18+ only.</b> Bring valid ID. Cannabis is for private use by adults. Please don't drive after use.</p></div>
+    </div>
+
+    <div class="section two">
+      <div class="card"><h2 style="font-size:1.6rem">Opening times</h2><ul class="hours" data-hours></ul></div>
+      <div class="card"><h2 style="font-size:1.6rem">The lounge</h2><p>Sit back with a smoke, a drink and good music. Comfortable seating, clean air flow and a relaxed crowd. Walk in any time during opening hours.</p><div class="row"><a class="btn btn-dark" href="#visit">Get directions</a></div></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: MENU -->
+  <section class="page" id="menu">
+    <h2 style="font-size:clamp(2rem,6vw,3.2rem)">Menu</h2>
+    <p style="color:var(--muted);margin:10px 0 24px">Order online, pay in store. Prices in rand.</p>
+    <div class="chips" id="chips"></div>
+    <div class="items" id="items"></div>
+  </section>
+
+  <!-- PAGE 3: VISIT -->
+  <section class="page" id="visit">
+    <h2 style="font-size:clamp(2rem,6vw,3.2rem);margin-bottom:24px">Visit us</h2>
+    <div class="two">
+      <div class="map"><iframe title="Map" loading="lazy" src=""></iframe></div>
+      <div style="display:grid;gap:16px">
+        <div class="card contact">
+          <h3 style="margin-bottom:6px">Contact</h3>
+          <a href="https://www.google.com/maps/search/?api=1&query=Sandton+Johannesburg" target="_blank" rel="noopener"><span>Address</span>315 State Way Civic Centre Mutual Building, Welkom,</a>
+          <a href="tel:+27110000000"><span>Phone</span>011 000 0000</a>
+          <a href="https://wa.me/+27783038747" target="_blank" rel="noopener"><span>WhatsApp</span>+27 78 303 8747</a>
+          <a href="mailto:hello@levelslounge.co.za"><span>Email</span>hello@levelslounge.co.za</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener"><span>Instagram</span>@levelslounge</a>
+        </div>
+        <div class="card"><h3 style="margin-bottom:6px">Opening times</h3><ul class="hours" data-hours></ul></div>
+      </div>
+    </div>
+    <div class="row"><a class="btn btn-wa" data-wa="Hi Levels Lounge, I'd like to place an order." target="_blank" rel="noopener">Order on WhatsApp</a></div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> LEVELS LOUNGE. 18+ only. Pay in store.</div></footer>
+
+<!-- Cart bar -->
+<div class="cart" id="cart">
+  <div><small id="cartCount">0 items</small><strong id="cartTotal">R0</strong></div>
+  <a class="btn btn-wa" id="cartBtn" target="_blank" rel="noopener">Order on WhatsApp</a>
+</div>
+
+<script>
+/* ===== EDIT THESE ===== */
+const WHATSAPP = "+27783038747"; // country code + number, no + or spaces
+const HOURS = [ // 0 = Sunday ... 6 = Saturday, times in 24h (SA time)
+  {d:"Sunday",    o:9, c:20},
+  {d:"Monday",    o:8, c:20},
+  {d:"Tuesday",   o:8, c:20},
+  {d:"Wednesday", o:8, c:20},
+  {d:"Thursday",  o:8, c:20},
+  {d:"Friday",    o:8, c:20},
+  {d:"Saturday",  o:9, c:20}
+];
+const MENU = [
+  {n:"Blue Dream",    t:"Flower",  d:"Sweet, balanced, uplifting",  p:120, u:"per gram"},
+  {n:"Durban Poison", t:"Flower",  d:"Bright, earthy, energetic",    p:110, u:"per gram"},
+  {n:"Gelato",        t:"Flower",  d:"Creamy, relaxing",             p:140, u:"per gram"},
+  {n:"Classic Pre-roll", t:"Pre-rolls", d:"1g hand rolled",           p:90,  u:"each"},
+  {n:"Pre-roll 3 pack",  t:"Pre-rolls", d:"3 x 0.5g, mixed",          p:230, u:"pack"},
+  {n:"Gummies",       t:"Edibles", d:"10 pieces, 10mg each",         p:180, u:"pack"},
+  {n:"Brownie",       t:"Edibles", d:"Fresh baked, 50mg",            p:95,  u:"each"},
+  {n:"Rolling papers", t:"Accessories", d:"King size slim",           p:30,  u:"pack"},
+  {n:"Glass pipe",    t:"Accessories", d:"Pocket size",              p:150, u:"each"},
+  {n:"Cold drink",    t:"Lounge",  d:"Soda, juice or water",         p:25,  u:"each"}
+];
+/* ====================== */
+
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const pad = n => String(n).padStart(2,"0");
+const fmt = h => h===24 ? "00:00" : pad(h)+":00";
+
+// WhatsApp links
+const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+$$("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa));
+$("#yr").textContent = new Date().getFullYear();
+
+// Current time in South Africa
+function saNow(){
+  const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Johannesburg",weekday:"long",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g = t => p.find(x=>x.type===t).value;
+  return {day:g("weekday"), h:+g("hour")%24 + +g("minute")/60};
+}
+
+// Hours lists
+function renderHours(){
+  const {day} = saNow();
+  const order = [1,2,3,4,5,6,0];
+  $$("[data-hours]").forEach(ul=>{
+    ul.innerHTML = order.map(i=>{
+      const x = HOURS[i];
+      return `<li class="${x.d===day?'today':''}"><span>${x.d}</span><span>${fmt(x.o)} – ${fmt(x.c)}</span></li>`;
+    }).join("");
+  });
+}
+
+// Open / closed status
+function renderStatus(){
+  const {day,h} = saNow();
+  const t = HOURS.find(x=>x.d===day);
+  const open = h>=t.o && h<t.c;
+  const box = $("#status");
+  box.className = "status " + (open?"open":"closed");
+  $("#statusText").textContent = open ? `Open now · closes ${fmt(t.c)}` : `Closed · opens ${fmt(t.o)}`;
+}
+renderHours(); renderStatus(); setInterval(renderStatus,60000);
+
+// Menu + cart
+const cats = ["All",...new Set(MENU.map(m=>m.t))];
+let cat = "All";
+const cart = {};
+
+function renderChips(){
+  $("#chips").innerHTML = cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c}</button>`).join("");
+}
+function renderItems(){
+  $("#items").innerHTML = MENU.map((m,i)=>({m,i})).filter(({m})=>cat==="All"||m.t===cat).map(({m,i})=>`
+    <div class="item">
+      <div><h3>${m.n}</h3><small>${m.d}</small><span class="price">R${m.p}</span> <small style="display:inline">${m.u}</small></div>
+      <div class="qty">
+        <button data-i="${i}" data-a="-1" aria-label="Remove one ${m.n}">−</button>
+        <span>${cart[i]||0}</span>
+        <button data-i="${i}" data-a="1" aria-label="Add one ${m.n}">+</button>
+      </div>
+    </div>`).join("");
+}
+function updateCart(){
+  const ids = Object.keys(cart).filter(k=>cart[k]>0);
+  const count = ids.reduce((s,k)=>s+cart[k],0);
+  const total = ids.reduce((s,k)=>s+cart[k]*MENU[k].p,0);
+  $("#cartCount").textContent = `${count} item${count===1?"":"s"}`;
+  $("#cartTotal").textContent = `R${total}`;
+  $("#cart").classList.toggle("on", count>0);
+  const lines = ids.map(k=>`• ${cart[k]} x ${MENU[k].n} (R${cart[k]*MENU[k].p})`).join("\n");
+  $("#cartBtn").href = waLink(`Hi Levels Lounge, I'd like to order:\n${lines}\n\nTotal: R${total}\nI'll pay in store when I collect.`);
+}
+$("#chips").addEventListener("click",e=>{
+  const b = e.target.closest("[data-c]"); if(!b) return;
+  cat = b.dataset.c; renderChips(); renderItems();
+});
+$("#items").addEventListener("click",e=>{
+  const b = e.target.closest("[data-i]"); if(!b) return;
+  const i = b.dataset.i;
+  cart[i] = Math.max(0,(cart[i]||0)+ +b.dataset.a);
+  renderItems(); updateCart();
+});
+renderChips(); renderItems();
+
+// Simple 3-page router
+function route(){
+  const id = ["home","menu","visit"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  $$(".page").forEach(p=>p.classList.toggle("show",p.id===id));
+  $$("[data-link]").forEach(a=>a.classList.toggle("active",a.dataset.link===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
